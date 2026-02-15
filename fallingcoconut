@@ -1,0 +1,90 @@
+falling-coconut/
+ ├── index.html
+ ├── style.css
+ └── script.js
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Falling Coconut</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game">
+        <div id="coconut">🥥</div>
+        <div id="speed">Speed: yes</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #87CEEB, #1e1e1e);
+    font-family: Arial, sans-serif;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#coconut {
+    position: absolute;
+    font-size: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 40%;
+    animation: spin 0.5s linear infinite;
+}
+
+#speed {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 20px;
+}
+
+@keyframes spin {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(360deg); }
+}
+let speed = 1;
+let hue = 0;
+
+const coconut = document.getElementById("coconut");
+const speedText = document.getElementById("speed");
+
+// Infinite falling effect
+function gameLoop() {
+    speed += 0.02;
+
+    // Move background to simulate falling
+    document.body.style.backgroundPositionY = speed * 10 + "px";
+
+    // Change background color slowly (brain rot effect)
+    hue += 0.5;
+    document.body.style.background = hsl(${hue}, 70%, 50%);
+
+    // Update speed text
+    speedText.innerText = "Speed: " + speed.toFixed(2);
+
+    requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+
+// Move coconut left/right
+document.addEventListener("keydown", (e) => {
+    let left = coconut.offsetLeft;
+
+    if (e.key === "ArrowLeft") {
+        coconut.style.left = (left - 20) + "px";
+    }
+    if (e.key === "ArrowRight") {
+        coconut.style.left = (left + 20) + "px";
+    }
+});
